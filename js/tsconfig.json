@@ -1,0 +1,25 @@
+{
+  // Use Flarum's tsconfig as a starting point
+  "extends": "flarum-tsconfig",
+  // This covers all .ts/.tsx/.js/.jsx files of this extension and lets the TS
+  // server pick up core's global typings (dayjs, $, m, flarum...).
+  "include": [
+    "src/**/*",
+    "../vendor/*/*/js/dist-typings/@types/**/*",
+    "../../../vendor/*/*/js/dist-typings/@types/**/*"
+  ],
+  "compilerOptions": {
+    // Only load the type packages the code imports. Others, such as the
+    // @types/node webpack brings along, use syntax older TypeScript can't read.
+    "types": [],
+    "declarationDir": "./dist-typings",
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": {
+      "flarum/*": [
+        "../vendor/flarum/core/js/dist-typings/*",
+        "../../../vendor/flarum/core/js/dist-typings/*"
+      ]
+    }
+  }
+}
